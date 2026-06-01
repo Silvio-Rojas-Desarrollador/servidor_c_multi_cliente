@@ -35,15 +35,22 @@ Este repositorio contiene el plano arquitectónico y la suite de código para un
     │   │
     │   ├── include/             # CABECERAS DEL ADMINISTRADOR
     │   │   ├── config.h         # Rutas locales a /datos/ y límites de buffer
-    │   │   ├── auth_manager.h   # Contrato para gestión de usuarios
-    │   │   └── db_manager.h     # Contrato para operaciones ACID sobre archivo.db
+    │   │   ├── db_manager.h     # Contrato para la gestión operativa escolar y lógica CRUD
+    │   │   └── sqlite3.h        # Contrato nativo para el motor de base de datos relacional
     │   │
     │   └── src/                 # IMPLEMENTACIÓN DEL ADMINISTRADOR
     │       ├── central.c        # Orquestador: Interfaz de usuario y menú principal
     │       ├── cargar_tabla.c   # Implementación de INSERCIÓN (Create)
     │       ├── leer_tabla.c     # Implementación de LECTURA (Read) con formateo
-    │       ├── auth_manager.c   # Implementación de gestión de usuarios
-    │       └── db_manager.c     # Utilidades de conexión y manejo de SQLITE_BUSY
+    │       ├── crear_tabla.c    # Este archivo se ejecuta una sola vez al arrancar el sistema
+    │       ├── editar_tabla.c   # Contiene la implementación de db_editar_estudiante (Update)
+    │       ├── borrar_tabla.c   # Gestiona la eliminación física de los registros (Delete)
+    │       ├── sqlite3.dll      # Archivo binario fundamental para el funcionamiento del administrador en Windows
+    │       └── base_de_datos.sql # archivo de texto plano que contiene instrucciones escritas en lenguaje SQL
+    │
+    ├── credenciales/
+    │   ├── admin_credenciales.c # Sistema que crea las credenciales de usuarios
+    │   └── credenciales.exe     # Ejecutable del sistema credenciales
     │
     └── cliente_uno/             # TERMINAL REMOTA DE CONSULTA
         └── main.c               # Cliente autónomo (IP: 192.168.1.1 / Puerto: 8080)
